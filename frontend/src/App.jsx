@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './App.css'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Admin from './pages/admin'
@@ -15,6 +14,7 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<Home/>}/>
           <Route path="/admin" element={<Admin/>}/>
           <Route path="/browse" element={<Browse/>}/>
           <Route path="/dash" element={<Dash/>}/>
