@@ -1,5 +1,11 @@
+import Nav from "../components/nav"
+
 function Detailnclaim(){
-    return null
+    return (
+        <>
+            <Nav/>
+        </>
+    )
 }
 
 export default Detailnclaim

@@ -7,6 +7,7 @@ import Detailnclaim from './pages/detailnclaim'
 import Home from './pages/home'
 import Login from './pages/login'
 import Report from './pages/report'
+import Register from './pages/register'
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
           <Route path="/detailnclaim" element={<Detailnclaim/>}/>
           <Route path="/home" element={<Home/>}/>
           <Route path="/login" element={<Login/>}/>
+          <Route path="/register" element={<Register/>}/>
           <Route path="/report" element={<Report/>}/>
         </Routes>
       </BrowserRouter>
