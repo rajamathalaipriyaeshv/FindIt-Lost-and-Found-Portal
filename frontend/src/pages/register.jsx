@@ -47,33 +47,33 @@ function Register() {
             <label>Full Name</label>
             <input type="text" placeholder="Enter your name" {...register("name")} className="p-2 border" />
           </div>
+          <p className="text-red-500 text-sm">{errors.name?.message}</p>
 
           <div className="flex flex-col">
             <label>Email Address</label>
             <input type="email" placeholder="Enter your email" {...register("email")} className="p-2 border" />
           </div>
+          <p className="text-red-500 text-sm">{errors.email?.message}</p>
 
           <div className="flex flex-col">
             <label>Phone Number</label>
             <input type="tel" placeholder="Enter your phone number" {...register("phno")} className="p-2 border" />
           </div>
+          <p className="text-red-500 text-sm">{errors.phno?.message}</p>
 
           <div className="flex flex-col">
             <label>Password</label>
             <input type="password" placeholder="Enter your password" {...register("pass")} className="p-2 border" />
           </div>
+          <p className="text-red-500 text-sm">{errors.pass?.message}</p>
 
           <div className="flex flex-col">
             <label>Confirm Password</label>
             <input type="password" placeholder="Confirm your password" {...register("cpass")} className="p-2 border" />
           </div>
+          <p className="text-red-500 text-sm">{errors.cpass?.message}</p>
 
           <button type="submit" className="p-2 border">Create Account</button>
-          <p className="text-red-500 text-sm">{errors.name?.message}</p>
-          <p className="text-red-500 text-sm">{errors.email?.message}</p>
-          <p className="text-red-500 text-sm">{errors.phno?.message}</p>
-          <p className="text-red-500 text-sm">{errors.pass?.message}</p>
-          <p className="text-red-500 text-sm">{errors.cpass?.message}</p>
         </form>
 
         <p className="mt-4">
