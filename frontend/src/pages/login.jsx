@@ -1,61 +1,68 @@
 import Nav from "../components/nav";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 function Login() {
-  const [formdata, setFormdata] = useState({
+  const [logindata, setLogindata] = useState({
+
     email: "",
     pass: ""
   });
 
+  const location = useLocation();
   const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
-    console.log("Email:", formdata.email);
-    console.log("Password:", formdata.pass);
-    navigate("/home");
+    const userdata = location.state;
+    console.log("Email:", logindata.email);
+    console.log("Password:", logindata.pass);
+    if(userdata.email===logindata.email && userdata.pass===logindata.pass){
+      console.log("Login Successfull")
+      navigate("/home",{state:userdata});
+    }
+    else{
+      console.log("Wrong Credentials");
+    }
+
   }
 
   function handleChanges(e) {
-    setFormdata({
-      ...formdata,
+    setLogindata({
+      ...logindata,
       [e.target.name]: e.target.value
     });
   }
 
   return (
-    <>
+    <div>
       <Nav />
-      <div className="max-w-md mx-auto p-5">
-        <h1>FindIt</h1>
-        <p>Lost something? Find it here.</p>
+      <div className="w-fit mx-auto p-5 text-blue-600 font-bold text-4xl">
+        <h2>Welcome Back !</h2>
+      </div>
 
-        <h2>Welcome Back</h2>
-
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-5 w-100 mx-auto rounded-2xl bg-slate-100 drop-shadow-2xl shadow-gray-400 px-5 py-5">
           <div className="flex flex-col">
             <label>Email Address</label>
-            <input type="email" name="email" placeholder="Enter your email" value={formdata.email} onChange={handleChanges} className="p-2 border" />
+            <input type="email" name="email" placeholder="Enter your email" value={logindata.email} onChange={handleChanges} className="mt-1 p-2 border border-gray-500 rounded-lg" />
           </div>
 
           <div className="flex flex-col">
             <label>Password</label>
-            <input type="password" name="pass" placeholder="Enter your password" value={formdata.pass} onChange={handleChanges} className="p-2 border" />
+            <input type="password" name="pass" placeholder="Enter your password" value={logindata.pass} onChange={handleChanges} className="mt-1 p-2 border border-gray-500 rounded-lg" />
           </div>
 
           <div className="text-right">
             <button type="button" className="p-1">Forgot Password?</button>
           </div>
 
-          <button type="submit" className="p-2 border">Login</button>
+          <button type="submit" className="p-2 bg-blue-600 w-30 mx-auto text-white font-bold rounded-3xl my-1">Login</button>
         </form>
 
-        <p className="mt-4">
-          Don't have an account? <Link to="/register" className="p-1">Register</Link>
+        <p className="mt-5 w-98 mx-auto">
+          Don't have an account? <Link to="/register" className="p-1 hover:underline hover:text-blue-600">Register</Link>
         </p>
-      </div>
-    </>
+    </div>
   );
 }
 
