@@ -8,7 +8,7 @@ function Nav() {
           <Link to="/" className="text-2xl font-bold text-blue-600">
             FindIt
           </Link>
-          <p className="text-blue-600 font-medium">Kedaikirathu kedaikama irukathu, kedaikama irukirathu kedaikathu</p>
+          {/*<p className="text-blue-600 font-medium">Kedaikirathu kedaikama irukathu, kedaikama irukurathu kedaikathu</p>*/}
         </div>
 
         <div className="flex items-center gap-6">

@@ -1,30 +1,32 @@
 import Nav from "../components/nav";
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Login() {
   const [logindata, setLogindata] = useState({
-
     email: "",
     pass: ""
   });
 
-  const location = useLocation();
   const navigate = useNavigate();
 
-  function handleSubmit(e) {
+  const handleSubmit = async(e)=>{
     e.preventDefault();
-    const userdata = location.state;
-    console.log("Email:", logindata.email);
-    console.log("Password:", logindata.pass);
-    if(userdata.email===logindata.email && userdata.pass===logindata.pass){
-      console.log("Login Successfull")
-      navigate("/home",{state:userdata});
+    try{
+      const response = await API.post("api/users/login",logindata)
+      if(response.data?.success === true){
+        console.log(response.data?.user)
+        alert("Login Successful")
+        navigate("/home")
+      }
+      else{
+        alert("Login failed");
+      }
     }
-    else{
-      console.log("Wrong Credentials");
+    catch(error){
+      alert(error.response?.data?.message)
     }
-
   }
 
   function handleChanges(e) {

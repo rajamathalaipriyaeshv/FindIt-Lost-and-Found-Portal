@@ -1,14 +1,9 @@
 import { useLocation } from "react-router-dom"
 import Nav from "../components/nav"
-import { useEffect, useState } from "react";
 
 function Home(){
     const location = useLocation();
-    const[userdata, setUserdata] = useState("")
-
-    useEffect(()=>{
-        setUserdata(location.state)
-    })
+    const userdata = location.state;
 
     return(
         <>

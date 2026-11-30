@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import API from "../components/api"
 
 function Lost(){
     const[lostdata,setLostdata]=useState({
@@ -7,19 +8,25 @@ function Lost(){
         itemcategory:"",
         description:"",
         date:"",
-        location:"",
-        image:""
+        location:""
     })
     const navigate = useNavigate()
 
-    function onSumbit(e){
+    const onSumbit = async(e)=>{
         e.preventDefault()
-        console.log(lostdata)
-        alert("Report Submitted Successfully")
-        navigate("/browse",{state:lostdata})
+        try{
+            const response = await API.post("/api/report/reportlost",lostdata)
+            if(response.data.success === true){
+                alert(response.data?.message)
+                navigate("/")
+            }
+        }
+        catch(error){
+            alert(error.response?.data?.message)
+        }
     }
 
-    function handlechange(e){
+    function handlechange(e){   
         setLostdata({
             ...lostdata,
             [e.target.name] : e.target.value
@@ -31,13 +38,12 @@ function Lost(){
         <h2 className="text-2xl font-bold mb-4 text-red-500">Report Lost Item</h2>
 
         <form onSubmit={onSumbit} className="flex flex-col gap-4">
-            <input type="text" name="itemname" onChange={handlechange} placeholder="Item Name" className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <input type="text" name="itemcategory" onChange={handlechange} placeholder="Category" className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <textarea placeholder="description" name="description" onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <input type="date" name="date" onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <input type="text" name="location" onChange={handlechange} placeholder="Found Location" className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <input type="file" name="image" onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <button className="w-full bg-red-500 text-white p-3 rounded-lg">Submit Lost Report</button>
+            <input type="text" name="itemname" value={lostdata.itemname} onChange={handlechange} placeholder="Item Name" className="w-full border border-gray-500 p-3 rounded-lg"/>
+            <input type="text" name="itemcategory" value={lostdata.itemcategory} onChange={handlechange} placeholder="Category" className="w-full border border-gray-500 p-3 rounded-lg"/>
+            <textarea placeholder="description" name="description" value={lostdata.description} onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
+            <input type="date" name="date" value={lostdata.date} onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
+            <input type="text" name="location" value={lostdata.location} onChange={handlechange} placeholder="Lost Location" className="w-full border border-gray-500 p-3 rounded-lg"/>
+            <button type="submit" className="w-full bg-red-500 text-white p-3 rounded-lg">Submit Lost Report</button>
         </form>
 
         </div>

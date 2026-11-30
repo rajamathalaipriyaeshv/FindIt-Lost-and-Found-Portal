@@ -1,5 +1,6 @@
 import { useState } from "react"
 import {useNavigate } from "react-router-dom"
+import API from "../components/api"
 
 function Found(){
     const[founddata,setFounddata]=useState({
@@ -8,23 +9,27 @@ function Found(){
         description:"",
         date:"",
         location:"",
-        image:""
     })
     const navigate = useNavigate()
 
-    function onSumbit(e){
+    const onSumbit = async(e)=>{
         e.preventDefault()
-        console.log(founddata)
-        alert("Report Submitted Successfully")
-        navigate("/browse",{state:founddata})
+        try{
+            const response = await API.post("/api/report/reportfound",founddata)
+            if(response.data.success === true){
+                alert(response.data?.message)
+                navigate("/")
+            }
+        }
+        catch(error){
+            alert(error.response?.data?.message)
+        }
     }
 
     function handlechange(e){
-        const { name, value, files, type } = e.target
-
         setFounddata({
             ...founddata,
-            [name]: type === "file" ? files[0] : value
+            [e.target.name] : e.target.value
         })
     }
 
@@ -39,7 +44,6 @@ function Found(){
             <textarea placeholder="description" name="description" onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
             <input type="date" name="date" onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
             <input type="text" name="location" onChange={handlechange} placeholder="Found Location" className="w-full border border-gray-500 p-3 rounded-lg"/>
-            <input type="file" name="image" onChange={handlechange} className="w-full border border-gray-500 p-3 rounded-lg"/>
             <button className="w-full bg-green-600 text-white p-3 rounded-lg">Submit Found Report</button>
         </form>
 
