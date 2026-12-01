@@ -22,7 +22,7 @@ function Register() {
         navigate("/home", { state: data });
       }
       else {
-        alert("Registration failed");
+        alert(response.data?.message);
       }
     } catch (error) {
       alert(error.response?.data?.message);

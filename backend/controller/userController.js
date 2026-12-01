@@ -1,15 +1,16 @@
 const User = require("../models/userSchema")
+const bcrypt = require("bcrypt")
 
 const registerUser = async (req, res) => {
     try {
         const { name, email, phno, pass, cpass } = req.body
 
-        if (!name || !email || !phno || !pass) {
-            return res.status(400).json({
-                success: false,
-                message: "Fields are missing"
-            })
-        }
+        // if (!name || !email || !phno || !pass) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "Fields are missing"
+        //     })
+        // }
 
         if (pass !== cpass) {
             return res.status(400).json({
@@ -27,8 +28,10 @@ const registerUser = async (req, res) => {
             })
         }
 
+        const hpass = await bcrypt.hash(pass,10)
+
         const data = new User({
-            name, email, phno, pass
+            name, email, phno, pass: hpass
         })
 
         await data.save()
@@ -52,13 +55,17 @@ const loginUser= async(req,res)=>{
     try{
         const{email,pass} = req.body
         const user = await User.findOne({email})
+
         if(!user){
             return res.status(400).json({
                 success: false,
                 message: "No User found",
             })
         }
-        if(user.pass !== pass){
+
+        const vpass = await bcrypt.compare(pass,user.pass)
+
+        if(!vpass){
             return res.status(400).json({
                 success: true,
                 message: "Enter correct password"

@@ -3,12 +3,12 @@ const Reportlost = require("../models/reportlostSchema");
 const reportlost = async (req, res) => {
     try {
         const { itemname, itemcategory, description, date, location } = req.body
-        if (!itemname || !itemcategory || !description || !date || !location) {
-            return res.status(400).json({
-                success: false,
-                message: "Fields are empty"
-            })
-        }
+        // if (!itemname || !itemcategory || !description || !date || !location) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "Fields are empty"
+        //     })
+        // }
 
         const data = new Reportlost({
             itemname, itemcategory, description, date, location
@@ -31,5 +31,6 @@ const reportlost = async (req, res) => {
         })
     }
 }
+
 
 module.exports = {reportlost}

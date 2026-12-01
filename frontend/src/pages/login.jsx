@@ -18,7 +18,7 @@ function Login() {
       if(response.data?.success === true){
         console.log(response.data?.user)
         alert("Login Successful")
-        navigate("/home")
+        navigate("/home",{state: response.data?.user})
       }
       else{
         alert("Login failed");

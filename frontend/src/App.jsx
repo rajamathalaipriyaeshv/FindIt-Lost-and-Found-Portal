@@ -4,6 +4,8 @@ import Register from './pages/register'
 import Login from './pages/login'
 import Home from './pages/home'
 import Browse from './pages/browse'
+import Browselost from './pages/browselost'
+import Browsefound from './pages/browsefound'
 import Dash from './pages/dash'
 import Detail from './pages/detail'
 import Claim from './pages/claim'
@@ -24,7 +26,10 @@ function App() {
           <Route path="/login" element={<Login/>}/>
           <Route path="/home" element={<Home/>}/>
           <Route path="/" element={<Home/>}/>
-          <Route path="/browse" element={<Browse/>}/>
+          <Route path="/browse" element={<Browse/>}>
+            <Route path="browselost" element={<Browselost/>}/>
+            <Route path="browsefound" element={<Browsefound/>}/>
+          </Route>
           <Route path="/dash" element={<Dash/>}/>
           <Route path="/detail" element={<Detail/>}/>
           <Route path="/claim" element={<Claim/>}/>
