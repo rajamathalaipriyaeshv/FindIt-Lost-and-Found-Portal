@@ -1,5 +1,6 @@
 const User = require("../models/userSchema")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
 
 const registerUser = async (req, res) => {
     try {
@@ -43,6 +44,20 @@ const registerUser = async (req, res) => {
         })
     }
     catch (error) {
+        if(error.message === "validationError"){
+            return res.status(400).json({
+                success: false,
+                message:error.message
+            })
+        }
+
+        if(error.code === 11000){
+            return res.status(409).json({
+                success: false,
+                message: "User already exist"
+            })
+        }
+        
         res.status(500).json({
             success: false,
             message: "Registration Failed",
@@ -72,9 +87,19 @@ const loginUser= async(req,res)=>{
             })
         }
 
+        const token = jwt.sign({
+            id: User._id,
+            role: "user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn: process.env.JWT_EXPIRES
+        }
+        )
+
         res.status(200).json({
             success: true,
             message: "Login Successful",
+            token: token,
             user:{
                 id:user._id,
                 name:user.name,
@@ -93,6 +118,21 @@ const loginUser= async(req,res)=>{
     }
 }
 
+const getUsers = async(req,res)=>{
+    try{
+        const users = await User.find().select("-pass")
+        res.status(200).json({
+            success: true,
+            message: "Datas Fetched Successfully",
+            data: users
+        })
+    }
+    catch{
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch"
+        })
+    }
+}
 
-
-module.exports = { registerUser, loginUser }
+module.exports = { registerUser, loginUser, getUsers }
