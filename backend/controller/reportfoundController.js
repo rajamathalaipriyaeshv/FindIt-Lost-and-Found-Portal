@@ -24,11 +24,8 @@ const reportfound = async (req, res) => {
     }
     catch (error) {
         console.error("Report lost error:", error);
-        res.status(500).json({
-            success: false,
-            message: "Unable to submit the report",
-            error: error.message
-        })
+        next(error)
+        
     }
 }
 

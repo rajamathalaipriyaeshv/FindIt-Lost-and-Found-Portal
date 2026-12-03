@@ -24,6 +24,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: [true,"Name is required"],
         minlength: [8,"Password must contain 8 char"]
+    },
+    role: {
+        type: String,
+        default: "user"
     }
 })
 
