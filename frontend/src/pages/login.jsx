@@ -20,6 +20,7 @@ function Login() {
         localStorage.setItem("token", response.data.token)
         const decode = jwtDecode(response.data.token)
         console.log(response.data?.user)
+        console.log(response.data.token)
         if(decode.role === "admin"){
           alert(response?.data?.message)
           navigate("/admin/admindash",{state:response.data.user})

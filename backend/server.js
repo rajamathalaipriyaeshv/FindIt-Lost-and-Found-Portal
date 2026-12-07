@@ -2,17 +2,18 @@ const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
+dotenv.config()
+connectDB()
+
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoute")
 const reportlostRoutes = require("./routes/reportRoute")
 const reportfoundRoutes = require("./routes/reportRoute")
 const browsefoundRoutes = require("./routes/browseRoute")
 const browselostRoutes = require("./routes/browseRoute")
+
 const errorhandling = require("./middleware/errorhandlingmiddleware")
 const ratelimit = require("./middleware/ratelimitmiddleware")
-
-dotenv.config()
-connectDB()
 
 const app = express()
 
@@ -42,11 +43,11 @@ app.use(express.json())
 app.use(ratelimit)
 app.use("/api/auth", authRoutes)
 app.use("/api/users", userRoutes)
-app.use(errorhandling)
 app.use("/api/report", reportlostRoutes)
 app.use("/api/report", reportfoundRoutes)
 app.use("/api/browse", browsefoundRoutes);
 app.use("/api/browse", browselostRoutes);
+app.use(errorhandling)
 
 
 app.listen(5001, () => {
