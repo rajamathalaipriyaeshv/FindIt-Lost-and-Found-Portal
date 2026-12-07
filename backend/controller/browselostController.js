@@ -1,6 +1,6 @@
 const Reportlost = require("../models/reportlostSchema")
 
-const browselostitems = async(req,res)=>{
+const browselostitems = async(req,res,next)=>{
     try{
         const users = await Reportlost.find()
         res.status(200).json({

@@ -1,6 +1,6 @@
 const Reportfound = require("../models/reportfoundSchema")
 
-const browsefounditems = async(req,res)=>{
+const browsefounditems = async(req,res,next)=>{
     try{
         const users = await Reportfound.find()
         res.status(200).json({

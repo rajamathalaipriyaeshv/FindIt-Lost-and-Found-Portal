@@ -9,6 +9,7 @@ const reportfoundRoutes = require("./routes/reportRoute")
 const browsefoundRoutes = require("./routes/browseRoute")
 const browselostRoutes = require("./routes/browseRoute")
 const errorhandling = require("./middleware/errorhandlingmiddleware")
+const ratelimit = require("./middleware/ratelimitmiddleware")
 
 dotenv.config()
 connectDB()
@@ -38,6 +39,7 @@ const corsOptions = {
 app.use(cors(corsOptions))
 app.use(express.json())
 
+app.use(ratelimit)
 app.use("/api/auth", authRoutes)
 app.use("/api/users", userRoutes)
 app.use(errorhandling)
