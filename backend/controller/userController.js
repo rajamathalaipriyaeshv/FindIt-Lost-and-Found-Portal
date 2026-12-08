@@ -78,4 +78,84 @@ const updateUser = async(req,res)=>{
     }
 }
 
-module.exports = { getUsers, getUser, updateUser }
+const uploadProfilePhoto = async(req,res)=>{
+    try{
+        if(!req.file){
+            return res.status(400).json({
+                success: false,
+                message: "Please upload an image"
+            })
+        }
+        const fileExtension = req.file.mimetype.split("/")[1]
+        const filename = `profile-photo/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`
+
+        const command = new PutObjectCommand({
+            Bucket: AWS_S3_BUCKET_NAME,
+            Key: filename,
+            Body: req.file.buffer,
+            ContentType: req.file.mimetype
+        })
+
+        await s3.send(command);
+        const updateUser = await User.findByIdAndUpdate(
+            req.user.id,
+            {
+                profilePhotoKey: filename
+            },
+            {
+                new: true
+            }
+        );
+        if(!updateUser){
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            })
+        }
+        res.status(200).json({
+            success: true,
+            message: "Profile photo uploaded successfully",
+            imageKey: filename
+        })
+    }
+    catch(error){
+        console.error("Profile photo upload error:", error);
+        next(error)
+    }
+}
+
+const getProfilePhoto = async(req,res)=>{
+    try{
+        const user = await User.findById(req.user.id);
+        if(!user){
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            })
+        }
+
+        if(!user.profilePhotoKey){
+            return res.status(404).json({
+                success: false,
+                message: "Profile photo not found"
+            })
+        }
+        const command = new GetObjectCommand({
+            Bucket: process.env.AWS_S3_BUCKET_NAME,
+            Key: user.profilePhotoKey
+        })
+        const imageurl = await getSignedUrl(s3,command,{
+            expiresIn: 3600
+        })
+        res.status(200).json({
+            success: true,
+            message: "Profile photo retrieved",
+            imageurl
+        })
+    }
+    catch(error){
+        next(error)
+    }
+}
+
+module.exports = { getUsers, getUser, updateUser, uploadProfilePhoto, getProfilePhoto }
