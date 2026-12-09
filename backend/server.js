@@ -22,7 +22,7 @@ const app = express()
 
 const allowedorigin = [
     "http://localhost:5173",
-    "https://find-it-lost-and-found-portal.vercel.app/"
+    "https://find-it-lost-and-found-portal.vercel.app"
 ]
 
 const corsOptions = {
