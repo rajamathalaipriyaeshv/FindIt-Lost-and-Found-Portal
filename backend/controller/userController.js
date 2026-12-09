@@ -82,6 +82,37 @@ const updateUser = async(req,res,next)=>{
     }
 }
 
+const deleteUser = async(req,res,next)=>{
+    try{
+        const { id } = req.body
+
+        if(!id){
+            return res.status(400).json({
+                success: false,
+                message: "Need ID to delete"
+            })
+        }
+
+        const deleteduser = await User.findByIdAndDelete(id)
+
+        if(!deleteduser){
+            return res.status(404).json({
+                success: false,
+                message: "No User found"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "User Deleted Successfully",
+            data: deleteduser
+        })
+    }
+    catch(error){
+        next(error)
+    }
+}
+
 const uploadProfilePhoto = async(req,res,next)=>{
     try{
         if(!req.file){
@@ -162,4 +193,4 @@ const getProfilePhoto = async(req,res,next)=>{
     }
 }
 
-module.exports = { getUsers, getUser, updateUser, uploadProfilePhoto, getProfilePhoto }
+module.exports = { getUsers, getUser, updateUser, deleteUser, uploadProfilePhoto, getProfilePhoto }

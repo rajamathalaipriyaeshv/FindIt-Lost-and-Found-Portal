@@ -26,6 +26,27 @@ function Userdetails(){
         }
         getuser()
     },[])
+    const handledelete = async(userID)=>{
+        try{
+          const response = await API.delete("/api/user/delete",{
+            data: {
+                id: userID
+            },
+            headers:{
+                Authorization: `Bearer ${token}`,
+            }
+        })
+          if(response.data.success===true){
+            alert("User deleted");
+            getdata();
+          }else{
+            console.log(response.data)
+          }
+        }
+        catch(error){
+          console.log(error.response.data);
+        }
+    }
     return(
         <>
             <h1 className="text-3xl w-max mx-auto my-5 text-blue-600 font-bold">User Details</h1>
@@ -47,6 +68,7 @@ function Userdetails(){
                             <td className="border-2">{user.name}</td>
                             <td className="border-2">{user.email}</td>
                             <td className="border-2">{user.phno}</td>
+                            <td><button onClick={()=>handledelete(user._id)}>Delete</button></td>
                         </tr>
                     ))}
                 </tbody>
