@@ -21,7 +21,8 @@ const ratelimit = require("./middleware/ratelimitmiddleware")
 const app = express()
 
 const allowedorigin = [
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://find-it-lost-and-found-portal.vercel.app/"
 ]
 
 const corsOptions = {
