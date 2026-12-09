@@ -1,6 +1,6 @@
 const Reportlost = require("../models/reportlostSchema");
 
-const reportlost = async (req, res) => {
+const reportlost = async (req, res, next) => {
     try {
         const { itemname, itemcategory, description, date, location } = req.body
         // if (!itemname || !itemcategory || !description || !date || !location) {

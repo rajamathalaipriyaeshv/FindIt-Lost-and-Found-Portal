@@ -34,7 +34,7 @@ const corsOptions = {
         }
     },
     methods: ["GET","POST","PUT","PATCH","DELETE"],
-    allowedHeader: ["Content-type","Authorization"]
+    allowedHeaders: ["Content-Type","Authorization"]
 }
 
 app.use(cors(corsOptions))

@@ -8,7 +8,7 @@ function Browselost(){
             try{  
                 const response = await API.get("/api/browse/browselost")
                 if(response.data.success === true){
-                    setlostitems(response.data.data);
+                    setlostitems(response.data.data || []);
                 }
                 else{
                     console.log("No data")

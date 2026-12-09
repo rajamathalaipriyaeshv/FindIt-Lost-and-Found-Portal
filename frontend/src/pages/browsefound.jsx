@@ -8,7 +8,7 @@ function Browsefound(){
             try{  
                 const response = await API.get("/api/browse/browsefound")
                 if(response.data.success === true){
-                    setfounditems(response.data.data);
+                    setfounditems(response.data.data || []);
                 }
                 else{
                     console.log("No data")

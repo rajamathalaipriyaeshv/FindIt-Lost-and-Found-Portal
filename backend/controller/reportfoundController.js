@@ -1,6 +1,6 @@
 const Reportfound = require("../models/reportfoundSchema")
 
-const reportfound = async (req, res) => {
+const reportfound = async (req, res, next) => {
     try {
         const { itemname, itemcategory, description, date, location } = req.body
         // if (!itemname || !itemcategory || !description || !date || !location) {
@@ -23,7 +23,7 @@ const reportfound = async (req, res) => {
         })
     }
     catch (error) {
-        console.error("Report lost error:", error);
+        console.error("Report found error:", error);
         next(error)
         
     }

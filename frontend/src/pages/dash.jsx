@@ -26,7 +26,7 @@ function Dash(){
             }
         }
         getuser()
-    },)
+    },[])
     return(
         <>
             <Nav/>

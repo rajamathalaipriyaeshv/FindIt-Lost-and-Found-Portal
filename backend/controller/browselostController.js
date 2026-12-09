@@ -5,7 +5,7 @@ const browselostitems = async(req,res,next)=>{
         const users = await Reportlost.find()
         res.status(200).json({
             success: true,
-            message: "Found Reports Fetched",
+            message: "Lost Reports Fetched",
             data: users
         })
     }

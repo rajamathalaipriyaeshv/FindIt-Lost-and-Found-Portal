@@ -1,6 +1,10 @@
 const User = require("../models/userSchema")
+const crypto = require("crypto")
+const { PutObjectCommand, GetObjectCommand } = require("@aws-sdk/client-s3")
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner")
+const s3 = require("../config/s3")
 
-const getUsers = async(req,res)=>{
+const getUsers = async(req,res,next)=>{
     try{
         const users = await User.find().select("-pass")
         res.status(200).json({
@@ -15,7 +19,7 @@ const getUsers = async(req,res)=>{
     }
 }
 
-const getUser = async(req,res)=>{
+const getUser = async(req,res,next)=>{
     try{
         const user = await User.findById(req.user.id).select("-pass")
         res.status(200).json({
@@ -30,7 +34,7 @@ const getUser = async(req,res)=>{
     }
 }
 
-const updateUser = async(req,res)=>{
+const updateUser = async(req,res,next)=>{
     try{
         const{id,name,email,phno} = req.body
         const update={}
@@ -52,7 +56,7 @@ const updateUser = async(req,res)=>{
         }
 
         const updateduser = await User.findByIdAndUpdate(
-            req.user.id,
+            id,
             update,
             {
                 new: true,
@@ -78,7 +82,7 @@ const updateUser = async(req,res)=>{
     }
 }
 
-const uploadProfilePhoto = async(req,res)=>{
+const uploadProfilePhoto = async(req,res,next)=>{
     try{
         if(!req.file){
             return res.status(400).json({
@@ -90,7 +94,7 @@ const uploadProfilePhoto = async(req,res)=>{
         const filename = `profile-photo/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`
 
         const command = new PutObjectCommand({
-            Bucket: AWS_S3_BUCKET_NAME,
+            Bucket: process.env.AWS_S3_BUCKET_NAME,
             Key: filename,
             Body: req.file.buffer,
             ContentType: req.file.mimetype
@@ -124,7 +128,7 @@ const uploadProfilePhoto = async(req,res)=>{
     }
 }
 
-const getProfilePhoto = async(req,res)=>{
+const getProfilePhoto = async(req,res,next)=>{
     try{
         const user = await User.findById(req.user.id);
         if(!user){

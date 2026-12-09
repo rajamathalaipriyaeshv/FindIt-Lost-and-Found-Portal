@@ -4,19 +4,25 @@ const User = require("../models/userSchema")
 const authmiddleware = async(req,res,next)=>{
     try{
         const authhead = req.headers.authorization;
-        if(!authhead || !authhead.startsWith("Bearer")){
-            return res.status(400).json({
+        if(!authhead || !authhead.startsWith("Bearer ")){
+            return res.status(401).json({
                 success: false,
                 message: "Access Denied"
             })
         }
         const token = authhead.split(" ")[1]
+        if(!token){
+            return res.status(401).json({
+                success: false,
+                message: "Access Denied"
+            })
+        }
         const decode = jwt.verify(token,process.env.JWT_SECRET)
         const user = await User.findById(decode.id).select("_id role")
 
         if(!user){
-            return res.status(400).json({
-                success: true,
+            return res.status(404).json({
+                success: false,
                 message: "User not found"
             })
         }

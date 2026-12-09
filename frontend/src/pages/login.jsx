@@ -15,7 +15,7 @@ function Login() {
   const handleSubmit = async(e)=>{
     e.preventDefault();
     try{
-      const response = await API.post("api/auth/login",logindata)
+      const response = await API.post("/api/auth/login",logindata)
       if(response.data?.success === true){
         localStorage.setItem("token", response.data.token)
         const decode = jwtDecode(response.data.token)
@@ -70,6 +70,7 @@ function Login() {
 
           <button type="submit" className="p-2 bg-blue-600 w-30 mx-auto text-white font-bold rounded-3xl my-1">Login</button>
         </form>
+        
 
         <p className="mt-5 w-98 mx-auto">
           Don't have an account? <Link to="/register" className="p-1 hover:underline hover:text-blue-600">Register</Link>

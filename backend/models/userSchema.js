@@ -22,14 +22,14 @@ const userSchema = new mongoose.Schema({
     },
     pass: {
         type: String,
-        required: [true,"Name is required"],
+        required: [true,"Password is required"],
         minlength: [8,"Password must contain 8 char"]
     },
     role: {
         type: String,
         default: "user"
     },
-    profilekey:{
+    profilePhotoKey:{
         type: String,
         default: null
     }
